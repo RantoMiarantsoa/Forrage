@@ -1,0 +1,12 @@
+model/Commune.class
+repository/ClientRepository.class
+service/DemandeService.class
+repository/DemandeRepository.class
+model/Statut.class
+model/Demande.class
+model/Region.class
+model/StatusDemande.class
+model/Client.class
+service/ClientService.class
+model/District.class
+controller/DemandeController.class
