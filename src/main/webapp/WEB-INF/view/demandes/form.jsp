@@ -65,7 +65,26 @@
             border-color: #4CAF50;
             box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
         }
-        
+        input[type="text"],
+input[type="datetime-local"],   /* ✅ ajoute ça */
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="datetime-local"]:focus,   /* ✅ ajoute ça */
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+}
         textarea {
             resize: vertical;
             min-height: 100px;
@@ -135,25 +154,27 @@
                 
                 <div class="form-group">
                     <label for="dateCreation">Date de création</label>
-                    <input type="date" id="dateCreation" name="dateCreation">
+                  
+                    <input type="datetime-local" id="dateCreation" name="dateCreation">
                 </div>
             </div>
             
             <div class="form-group">
-                <label for="client">Client <span class="required">*</span></label>
-                <input type="text" id="client" name="client" required placeholder="Entrez le nom du client">
+                <label for="nomClient">Nom du Client <span class="required">*</span></label>
+                <input type="text" id="nomClient" name="nomClient" required placeholder="Entrez le nom du client">
             </div>
 
-                 <div class="form-group">
-                <label for="adresse">Adresse</label>
-                <input type="text" id="adresse" name="client" required placeholder="Entrez le nom du client">
+            <div class="form-group">
+                <label for="adresse">Adresse du Client <span class="required">*</span></label>
+                <input type="text" id="adresse" name="adresse" required placeholder="Entrez l'adresse du client">
             </div>
+
             <div class="form-group">
                 <label for="commune">Commune <span class="required">*</span></label>
-                <select id="commune" name="commune.id" required>
+                <select id="commune" name="communeId" required>
                     <option value="">-- Sélectionnez une commune --</option>
                     <c:forEach var="commune" items="${communes}">
-                        <option value="${commune.id}">${commune.nom}</option>
+                        <option value="${commune.idCommune}">${commune.libelle}</option>
                     </c:forEach>
                 </select>
             </div>

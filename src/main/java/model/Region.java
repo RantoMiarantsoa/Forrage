@@ -15,11 +15,12 @@ import java.util.List;
 public class Region {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_region")
     private int idRegion;
-    
+
     @Column(name = "libelle")
     private String libelle;
-    
+
     @OneToMany(mappedBy = "region", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<District> districts;
 

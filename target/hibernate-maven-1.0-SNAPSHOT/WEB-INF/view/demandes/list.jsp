@@ -118,6 +118,7 @@
                         <th>Date de création</th>
                         <th>Client</th>
                         <th>Commune</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -127,8 +128,8 @@
                             <td>${demande.reference}</td>
                             <td>${demande.lieu}</td>
                             <td>${demande.dateCreation}</td>
-                            <td>${demande.client.nom}</td>
-                            <td>${demande.commune.nom}</td>
+                            <td>${demande.client.nomClient}</td>
+                            <td>${demande.commune.libelle}</td>
                         </tr>
                     </c:forEach>
                 </tbody>

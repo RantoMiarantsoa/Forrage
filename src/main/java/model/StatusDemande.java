@@ -9,6 +9,8 @@ import jakarta.persistence.Table;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.EnumType;
 import java.time.LocalDateTime;
 
 @Entity
@@ -17,25 +19,26 @@ public class StatusDemande {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_demande", nullable = false)
     private Demande demande;
-    
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "id_status", nullable = false)
-    private Statut statut;
-    
+
+  
+@Column(name = "id_status", nullable = false)
+ private int idStatus;
+
+  
     @Column(name = "date_status")
     private LocalDateTime dateStatus;
 
     public StatusDemande() {
     }
 
-    public StatusDemande(int id, Demande demande, Statut statut, LocalDateTime dateStatus) {
+    public StatusDemande(int id, Demande demande, int statut, LocalDateTime dateStatus) {
         this.id = id;
         this.demande = demande;
-        this.statut = statut;
+        this.idStatus = statut;
         this.dateStatus = dateStatus;
     }
 
@@ -55,13 +58,13 @@ public class StatusDemande {
         this.demande = demande;
     }
 
-    public Statut getStatut() {
-        return statut;
-    }
+     public int getIdStatus() {
+    return idStatus;
+}
 
-    public void setStatut(Statut statut) {
-        this.statut = statut;
-    }
+public void setIdStatus(int idStatus) {
+    this.idStatus = idStatus;
+}
 
     public LocalDateTime getDateStatus() {
         return dateStatus;

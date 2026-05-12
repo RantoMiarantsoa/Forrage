@@ -15,15 +15,16 @@ import java.util.List;
 public class Client {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_client")
     private int idClient;
-    
+
     @Column(name = "nom_client")
     private String nomClient;
-    
+
     @Column(name = "adresse")
     private String adresse;
-    
-    @OneToMany(mappedBy = "client", cascade = CascadeType.ALL, orphanRemoval =true)
+
+    @OneToMany(mappedBy = "client", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Demande> demandes;
 
     public Client() {

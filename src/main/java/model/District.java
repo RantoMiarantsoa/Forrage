@@ -18,15 +18,16 @@ import java.util.List;
 public class District {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_district")
     private int idDistrict;
-    
+
     @Column(name = "libelle")
     private String libelle;
-    
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "id_region", nullable = false)
     private Region region;
-    
+
     @OneToMany(mappedBy = "district", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Commune> communes;
 

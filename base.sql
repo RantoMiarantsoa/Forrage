@@ -1,5 +1,5 @@
-CREATE DATABASE forrage;
 
+USE forrage;
 
 
 CREATE TABLE statut (
@@ -20,14 +20,14 @@ CREATE TABLE district(
     id_district INT PRIMARY KEY AUTO_INCREMENT,
     libelle VARCHAR(50),
     id_region INT,
-    FOREIGN KEY id_region REFERENCES region(id_region)
+    FOREIGN KEY (id_region) REFERENCES region(id_region)
 );
 
 CREATE TABLE commune(
     id_commune INT PRIMARY KEY AUTO_INCREMENT,
     libelle VARCHAR(50),
     id_district INT,
-    FOREIGN KEY id_district REFERENCES district(id_district)
+    FOREIGN KEY (id_district) REFERENCES district(id_district)
 );
 CREATE TABLE demande (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -36,172 +36,16 @@ CREATE TABLE demande (
     reference VARCHAR(20) UNIQUE,
     id_commune INT,
     lieu VARCHAR(50),
-    FOREIGN KEY id_commune REFERENCES commune(id_commune),
-    FOREIGN KEY id_client REFERENCES client(id_client)
+    FOREIGN KEY (id_commune) REFERENCES commune(id_commune),
+    FOREIGN KEY( id_client) REFERENCES client(id_client)
 );
 CREATE TABLE status_demande(
     id INT PRIMARY KEY AUTO_INCREMENT,
     id_demande  INT,
     id_status INT,
     date_status DATETIME,
-    FOREIGN KEY id_demande REFERENCES demande(id),
-    FOREIGN KEY id_status REFERENCES statut(id)
+    FOREIGN KEY (id_demande) REFERENCES demande(id),
+    FOREIGN KEY (id_status) REFERENCES statut(id)
     );
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    

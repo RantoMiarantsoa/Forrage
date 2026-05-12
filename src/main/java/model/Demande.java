@@ -20,32 +20,34 @@ public class Demande {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
-    
+
     @Column(name = "date_creation")
     private LocalDateTime dateCreation;
-    
+
     @Column(name = "reference")
     private String reference;
-    
+
     @Column(name = "lieu")
     private String lieu;
- 
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "id_client", nullable = false)
     private Client client;
-    
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "id_commune", nullable = false)
     private Commune commune;
-    
+
     @OneToMany(mappedBy = "demande", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<StatusDemande> statusDemandes;
+
+    @OneToMany(mappedBy = "demande", cascade = CascadeType.ALL, orphanRemoval = true)
+    List<Devis> lisDevis;
 
     public Demande() {
     }
 
-    public Demande(long id, LocalDateTime dateCreation, String reference, Client client, Commune commune,String lieu) {
+    public Demande(long id, LocalDateTime dateCreation, String reference, Client client, Commune commune, String lieu) {
         this.id = id;
         this.dateCreation = dateCreation;
         this.reference = reference;
@@ -101,7 +103,8 @@ public class Demande {
     public void setStatusDemandes(List<StatusDemande> statusDemandes) {
         this.statusDemandes = statusDemandes;
     }
-       public String getLieu() {
+
+    public String getLieu() {
         return lieu;
     }
 
